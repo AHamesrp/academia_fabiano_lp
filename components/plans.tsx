@@ -105,7 +105,7 @@ function PlanCardBackground({ src }: { src: string }) {
       src={src}
       alt=""
       fill
-      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 20vw"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       className="object-cover object-center scale-[1.03]"
       onError={() => setFailed(true)}
     />
@@ -124,7 +124,7 @@ function PlanCard({ plan }: { plan: PlanData }) {
         <div className="absolute inset-0 bg-black/65" />
       </div>
 
-      <div className="relative z-10 flex flex-1 flex-col p-4 sm:p-6 xl:p-5">
+      <div className="relative z-10 flex flex-1 flex-col p-4 sm:p-6">
         <h3 className="mb-2 text-xl font-bold text-white sm:mb-3 sm:text-2xl">
           {plan.name}
         </h3>
@@ -151,7 +151,7 @@ function PlanCard({ plan }: { plan: PlanData }) {
                   </span>
                 )}
               </div>
-              <div className="w-px self-stretch bg-primary" />
+              <div className="w-px shrink-0 self-stretch bg-primary" />
               <div className="flex flex-col justify-center text-left">
                 <span className="align-top text-lg text-white/60">R$</span>
                 <span className="text-4xl font-bold text-white sm:text-5xl">
@@ -196,7 +196,7 @@ export function Plans() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {plans.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
           ))}

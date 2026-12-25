@@ -2,21 +2,21 @@ import Image from "next/image"
 
 import heroBg from "@/image_dentro/hero.png"
 
-/** Mesmo enquadramento em mobile e desktop (evita letterbox e crop diferente). */
+/** Mobile/tablet: foto de fundo. Desktop (lg+): fundo desfocado, com a foto inteira encostada à esquerda, ao lado do painel. */
 const heroBgImageClass =
-  "object-cover object-[center_38%] scale-[1.03]"
+  "object-cover object-[center_38%] scale-[1.03] lg:scale-125 lg:blur-[80px] lg:brightness-50"
 
 /** Painel único (logo + texto) — bem transparente */
 const heroUnifiedPanel =
   //"rounded-2xl border border-white/10 bg-black/18 shadow-sm backdrop-blur-sm sm:backdrop-blur-md"
-  "rounded-2xl border border-white/10 bg-black/18 shadow-sm backdrop-blur-[1.5px] sm:backdrop-blur-md"
+  "rounded-2xl border border-white/10 bg-black/18 shadow-sm backdrop-blur-[1.5px] sm:backdrop-blur-md lg:bg-black/45 lg:backdrop-blur-sm"
 
 
 export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden pt-[max(5.5rem,calc(env(safe-area-inset-top,0px)+4.25rem))] pb-8 sm:min-h-[min(56vh,580px)] sm:items-start sm:justify-start sm:pb-12 lg:min-h-[min(52vh,640px)] lg:pt-32 lg:pb-16"
+      className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden pt-[max(5.5rem,calc(env(safe-area-inset-top,0px)+4.25rem))] pb-8 sm:min-h-[min(56vh,580px)] sm:items-start sm:justify-start sm:pb-12 lg:isolate lg:min-h-dvh lg:flex-row lg:overflow-clip lg:pt-20 lg:pb-0"
     >
       <div
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-zinc-950"
@@ -40,12 +40,21 @@ export function Hero() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      {/* Metade esquerda: foto inteira, sem corte — só no desktop. A borda direita se dissolve no fundo; a de baixo é coberta aos poucos pela próxima seção. */}
+      <Image
+        src={heroBg}
+        alt="Recepção da FabianoFisio"
+        sizes="50vw"
+        className="relative z-10 hidden h-auto w-1/2 shrink-0 lg:block lg:fade-edges lg:[--fade-right:16vw] lg:[--fade-bottom:14vw]"
+      />
+
+      {/* No desktop o painel fica parado (sticky) enquanto a foto rola; mb-[26vw] = trecho em que a próxima seção se sobrepõe */}
+      <div className="container mx-auto px-6 relative z-10 lg:sticky lg:top-20 lg:mb-[26vw] lg:flex lg:min-h-[calc(100dvh-5rem)] lg:min-w-0 lg:max-w-none lg:flex-1 lg:items-center lg:justify-center lg:py-8">
         <div
-          className={`mx-auto w-full max-w-[min(100%,28rem)] p-8 sm:max-w-[min(100%,min(1440px,96vw))] sm:p-6 lg:p-8 ${heroUnifiedPanel}`}
+          className={`mx-auto w-full max-w-[min(100%,28rem)] p-8 sm:max-w-[min(100%,min(1440px,96vw))] sm:p-6 lg:mx-0 lg:min-w-0 lg:max-w-3xl 2xl:p-8 ${heroUnifiedPanel}`}
         >
-          <div className="grid items-center gap-2 sm:gap-6 lg:grid-cols-[minmax(0,560px)_minmax(0,640px)] lg:justify-center lg:gap-8">
-            <div className="mx-auto w-full max-w-[330px] sm:max-w-[560px]">
+          <div className="grid items-center gap-2 sm:gap-6">
+            <div className="mx-auto w-full max-w-[330px] sm:max-w-[560px] lg:max-w-[320px] 2xl:max-w-[400px]">
               <Image
                 src="/images/logo.jpg"
                 alt="Logo Fabiano Fisio"
@@ -57,7 +66,7 @@ export function Hero() {
             </div>
 
             <div className="mx-auto w-full max-w-xl text-center lg:max-w-none">
-              <h1 className="mb-3 text-[clamp(1.5rem,4.8vw,2.25rem)] font-bold leading-snug text-balance text-white sm:mb-5 sm:text-4xl md:text-5xl lg:text-6xl">
+              <h1 className="mb-3 text-[clamp(1.5rem,4.8vw,2.25rem)] font-bold leading-snug text-balance text-white sm:mb-5 sm:text-4xl md:text-5xl 2xl:text-6xl">
                 Saúde e Esporte em um só lugar
               </h1>
 
@@ -72,7 +81,7 @@ export function Hero() {
 
                 odontologia,
                 nutricionista,
-                acumputura,
+                acupuntura,
                 fonoaudiologia,
                 psicologia e terapias alternativas.
                 <br />
